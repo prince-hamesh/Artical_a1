@@ -1,0 +1,383 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="notranslate">
+<head>
+<meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Der Die Das - German A1 Article Trainer | by Hamesh</title>
+<meta name="theme-color" content="#070a14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070a14; --panel:rgba(255,255,255,.06); --line:rgba(255,255,255,.14);
+  --txt:#f4f1ea; --mute:#9aa3b8; --gold:#e8c06a;
+  --der:#4aa3ff; --die:#ff5d73; --das:#3ddc97;
+  --serif:'Playfair Display',Georgia,serif; --sans:'Inter',system-ui,Segoe UI,Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--txt);font-family:var(--sans);overflow:hidden;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit}
+
+/* cinematic layers */
+#bg{position:fixed;inset:0;background:
+  radial-gradient(60vmax 60vmax at var(--mx,50%) var(--my,40%),rgba(232,192,106,.14),transparent 60%),
+  radial-gradient(80vmax 50vmax at 10% 110%,rgba(74,163,255,.14),transparent 60%),
+  radial-gradient(70vmax 50vmax at 100% 0%,rgba(255,93,115,.12),transparent 60%),var(--bg);
+  transition:background .3s}
+#grain{position:fixed;inset:-50%;pointer-events:none;opacity:.09;z-index:50;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+  animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-5%,-2%)}80%{transform:translate(4%,4%)}100%{transform:translate(0,0)}}
+.bar{position:fixed;left:0;right:0;height:7vh;background:#000;z-index:40;transition:height .9s cubic-bezier(.7,0,.2,1)}
+.bar.t{top:0}.bar.b{bottom:0}
+body.intro .bar{height:50vh}
+.floaters{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.floaters span{position:absolute;font-family:var(--serif);font-weight:900;opacity:.05;font-size:clamp(70px,16vw,220px);
+  animation:drift linear infinite}
+@keyframes drift{from{transform:translateY(110vh) rotate(-8deg)}to{transform:translateY(-30vh) rotate(8deg)}}
+
+
+/* screens */
+.screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;
+  padding:9vh 20px;overflow-y:auto;z-index:10}
+.screen.on{display:flex;animation:scr .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes scr{from{opacity:0;transform:scale(1.06);filter:blur(14px)}to{opacity:1;transform:none;filter:none}}
+.screen.out{animation:scrOut .45s ease forwards}
+@keyframes scrOut{to{opacity:0;transform:scale(.94);filter:blur(10px)}}
+
+.kicker{letter-spacing:.42em;text-transform:uppercase;font-size:clamp(10px,1.6vw,13px);color:var(--gold);margin-bottom:18px}
+h1{font-family:var(--serif);font-weight:900;line-height:1;text-align:center;font-size:clamp(46px,11vw,140px)}
+h1 .w{display:inline-block;opacity:0;transform:translateY(60px) rotateX(70deg);animation:rise 1s cubic-bezier(.2,.9,.2,1) forwards}
+h1 .w:nth-child(1){color:var(--der);animation-delay:.5s}
+h1 .w:nth-child(2){color:var(--die);animation-delay:.75s}
+h1 .w:nth-child(3){color:var(--das);animation-delay:1s}
+@keyframes rise{to{opacity:1;transform:none}}
+.sub{margin-top:22px;color:var(--mute);text-align:center;max-width:560px;font-size:clamp(14px,2vw,18px);line-height:1.6;opacity:0;animation:fade 1s 1.6s forwards}
+@keyframes fade{to{opacity:1}}
+.cta{margin-top:34px;padding:16px 38px;border-radius:999px;background:var(--gold);color:#1a1405;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;font-size:13px;opacity:0;animation:fade 1s 1.7s forwards;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.cta:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 14px 40px rgba(232,192,106,.35)}
+.cta::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:shine 3s 2.4s infinite}
+@keyframes shine{to{left:140%}}
+.credit{position:fixed;bottom:calc(7vh + 14px);left:0;right:0;text-align:center;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);z-index:45;pointer-events:none}
+.credit b{color:var(--gold);font-weight:700}
+
+/* time picker */
+h2{font-family:var(--serif);font-size:clamp(28px,5.5vw,56px);text-align:center;margin-bottom:8px}
+.lead{color:var(--mute);margin-bottom:34px;text-align:center;font-size:clamp(14px,2vw,17px)}
+.times{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;width:min(1000px,100%)}
+.tcard{padding:28px 14px;border:1px solid var(--line);border-radius:22px;background:var(--panel);backdrop-filter:blur(10px);text-align:center;
+  transition:transform .35s cubic-bezier(.2,.9,.2,1),border-color .3s,background .3s;opacity:0;animation:up .8s forwards}
+.tcard:nth-child(1){animation-delay:.15s}.tcard:nth-child(2){animation-delay:.3s}.tcard:nth-child(3){animation-delay:.45s}.tcard:nth-child(4){animation-delay:.6s}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.tcard:hover{transform:translateY(-10px) scale(1.03);border-color:var(--gold);background:rgba(232,192,106,.1)}
+.tcard .n{font-family:var(--serif);font-size:clamp(40px,6vw,72px);font-weight:900;color:var(--gold);line-height:1}
+.tcard .u{letter-spacing:.3em;text-transform:uppercase;font-size:11px;color:var(--mute);margin:6px 0 16px}
+.tcard .q{font-size:14px}
+.tcard .q b{color:var(--txt)}
+.best{margin-top:22px;color:var(--mute);font-size:13px;text-align:center;min-height:18px}
+
+/* quiz */
+.hud{width:min(760px,100%);display:flex;align-items:center;gap:14px;margin-bottom:16px;font-size:13px;color:var(--mute)}
+.hud .prog{flex:1;height:5px;border-radius:5px;background:var(--line);overflow:hidden}
+.hud .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--der),var(--gold),var(--die));transition:width .6s cubic-bezier(.2,.9,.2,1)}
+.hud .quit{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:12px}
+.hud .quit:hover{border-color:var(--die);color:var(--die)}
+.stage{width:min(760px,100%);display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:stretch}
+.card{border:1px solid var(--line);border-radius:26px;overflow:hidden;background:var(--panel);backdrop-filter:blur(12px);position:relative;
+  min-height:320px;display:flex;flex-direction:column}
+.card.enter{animation:cardIn .7s cubic-bezier(.2,.9,.2,1) both}
+@keyframes cardIn{from{opacity:0;transform:translateX(70px) rotateY(-18deg) scale(.95)}to{opacity:1;transform:none}}
+.pic{flex:1;min-height:210px;background:#0d1224 center/cover no-repeat;position:relative;display:flex;align-items:center;justify-content:center}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 12s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12)}}
+.pic .ph{font-family:var(--serif);font-weight:900;font-size:clamp(90px,16vw,150px);color:rgba(255,255,255,.07)}
+.pic .shade{position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(7,10,20,.85))}
+.pic .srch{position:absolute;top:10px;right:10px;display:flex;gap:6px;z-index:2}
+.pic .srch a{font-size:10px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:5px 9px;border-radius:999px;background:rgba(0,0,0,.55);border:1px solid var(--line)}
+.pic .srch a:hover{border-color:var(--gold);color:var(--gold)}
+.word{padding:16px 20px 20px;text-align:center}
+.word .de{font-family:var(--serif);font-size:clamp(32px,6vw,52px);font-weight:900;line-height:1.1}
+.word .en{color:var(--mute);font-size:14px;margin-top:4px}
+.side{display:flex;flex-direction:column;gap:12px;justify-content:center}
+.ask{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.opt{padding:20px;border-radius:18px;border:1px solid var(--line);background:var(--panel);font-family:var(--serif);font-weight:900;font-size:clamp(26px,5vw,38px);
+  text-align:left;display:flex;justify-content:space-between;align-items:center;transition:transform .25s,border-color .25s,background .25s;opacity:0;animation:up .5s forwards}
+.opt:nth-of-type(1){animation-delay:.2s}.opt:nth-of-type(2){animation-delay:.3s}.opt:nth-of-type(3){animation-delay:.4s}
+.opt small{font-family:var(--sans);font-size:11px;font-weight:500;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.opt:hover:not(:disabled){transform:translateX(8px)}
+.opt[data-a=der]:hover:not(:disabled){border-color:var(--der)}.opt[data-a=die]:hover:not(:disabled){border-color:var(--die)}.opt[data-a=das]:hover:not(:disabled){border-color:var(--das)}
+.opt.ok{background:rgba(61,220,151,.18);border-color:var(--das);animation:pop .5s}
+.opt.no{background:rgba(255,93,115,.18);border-color:var(--die);animation:shake .5s}
+.opt.reveal{border-color:var(--das);box-shadow:0 0 0 2px var(--das),0 0 40px rgba(61,220,151,.35)}
+.opt:disabled{cursor:default}
+@keyframes pop{50%{transform:scale(1.06)}}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.fb{min-height:56px;font-size:15px;line-height:1.5}
+.fb .good{color:var(--das);font-weight:700}.fb .bad{color:var(--die);font-weight:700}
+.fb .full{font-family:var(--serif);font-size:22px;font-weight:700;display:block;margin-top:2px}
+.next{align-self:flex-start;padding:12px 28px;border-radius:999px;background:var(--gold);color:#1a1405;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;
+  opacity:0;pointer-events:none;transform:translateY(10px);transition:.35s}
+.next.show{opacity:1;pointer-events:auto;transform:none}
+.next:hover{transform:scale(1.05)}
+
+/* result */
+.ring{width:min(220px,50vw);aspect-ratio:1;position:relative;margin:10px 0 18px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.ring .bgc{stroke:var(--line)}
+.ring .fg{stroke:var(--gold);stroke-dasharray:339.3;stroke-dashoffset:339.3;transition:stroke-dashoffset 1.8s cubic-bezier(.2,.8,.2,1) .4s}
+.ring .pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--serif);font-size:clamp(38px,8vw,56px);font-weight:900}
+.ring .pct small{font-family:var(--sans);font-size:12px;color:var(--mute);font-weight:400}
+.msg{color:var(--mute);margin-bottom:22px;text-align:center}
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn2{padding:13px 26px;border-radius:999px;border:1px solid var(--line);font-size:13px;letter-spacing:.12em;text-transform:uppercase;transition:.3s}
+.btn2:hover{border-color:var(--gold);color:var(--gold)}
+.btn2.main{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:700}
+.btn2.main:hover{color:#1a1405;transform:scale(1.05)}
+.mist{width:min(760px,100%);margin-top:26px}
+.mist h3{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;text-align:center}
+.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;max-height:220px;overflow:auto;padding:2px}
+.mlist div{padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:14px}
+.mlist b{font-family:var(--serif)}
+.mlist .der{color:var(--der)}.mlist .die{color:var(--die)}.mlist .das{color:var(--das)}
+
+
+/* responsive */
+@media (max-width:760px){
+  .times{grid-template-columns:repeat(2,1fr);gap:12px}
+  .stage{grid-template-columns:1fr;gap:14px}
+  .card{min-height:0}.pic{min-height:190px}
+  .side{flex-direction:row;flex-wrap:wrap}
+  .ask,.fb,.next{width:100%}
+  .opt{flex:1 1 30%;padding:16px 10px;justify-content:center;font-size:30px}
+  .opt small{display:none}
+  .screen{justify-content:flex-start;padding-top:calc(7vh + 22px)}
+  #s-intro{justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body class="intro">
+<div id="bg"></div>
+<div class="floaters" id="floaters"></div>
+<div id="grain"></div>
+<div class="bar t"></div><div class="bar b"></div>
+<div class="credit">Created by <b>Hamesh</b></div>
+
+<!-- Intro -->
+<section class="screen on" id="s-intro">
+  <div class="kicker">German A1 &middot; Goethe Wortliste</div>
+  <h1><span class="w">der</span> <span class="w">die</span> <span class="w">das</span></h1>
+  <button class="cta" id="start">Begin Practice</button>
+</section>
+
+<!-- Time -->
+<section class="screen" id="s-time">
+  <div class="kicker">Act I</div>
+  <h2>How much free time do you have?</h2>
+  <p class="lead">Pick a session. Every round is shuffled fresh.</p>
+  <div class="times" id="times"></div>
+  <div class="best" id="best"></div>
+</section>
+
+<!-- Quiz -->
+<section class="screen" id="s-quiz">
+  <div class="hud"><span id="cnt">1 / 25</span><div class="prog"><i id="pbar"></i></div><span id="sc">Score 0</span><button class="quit" id="quit">Exit</button></div>
+  <div class="stage">
+    <div class="card" id="card">
+      <div class="pic" id="pic"></div>
+      <div class="word"><div class="de" id="de"></div><div class="en" id="en"></div></div>
+    </div>
+    <div class="side" id="side">
+      <div class="ask">Choose the article</div>
+      <div id="opts" style="display:contents"></div>
+      <div class="fb" id="fb"></div>
+      <button class="next" id="next">Next</button>
+    </div>
+  </div>
+</section>
+
+<!-- Result -->
+<section class="screen" id="s-end">
+  <div class="kicker">Final Scene</div>
+  <h2 id="endTitle">Well done</h2>
+  <div class="ring"><svg viewBox="0 0 120 120"><circle class="bgc" cx="60" cy="60" r="54"/><circle class="fg" id="fg" cx="60" cy="60" r="54"/></svg>
+    <div class="pct"><span id="pct">0%</span><small id="frac"></small></div></div>
+  <p class="msg" id="endMsg"></p>
+  <div class="btns"><button class="btn2 main" id="again">Play again</button><button class="btn2" id="change">Change time</button></div>
+  <div class="mist" id="mist"></div>
+</section>
+
+<script>
+/* ---------- WORD DATA (German A1 - Goethe-Zertifikat A1 style nouns) ----------
+   format  Noun:English meaning
+   Check the articles against your Goethe A1 book / Wortliste if you want to be 100% sure. */
+const D={
+der:"Tisch:table,Stuhl:chair,Mann:man,Vater:father,Bruder:brother,Sohn:son,Freund:friend (m),Lehrer:teacher (m),Student:student (m),Arzt:doctor (m),Koch:cook (m),Kaffee:coffee,Tee:tea,Saft:juice,Kuchen:cake,KÃ¤se:cheese,Apfel:apple,Reis:rice,Fisch:fish,Salat:salad,Zucker:sugar,Wein:wine,Computer:computer,Kugelschreiber:pen,Bleistift:pencil,Rucksack:backpack,SchlÃ¼ssel:key,Schrank:cupboard,Teppich:carpet,Spiegel:mirror,Fernseher:television,Garten:garden,Bahnhof:train station,Flughafen:airport,Supermarkt:supermarket,Park:park,Platz:square / place,Zug:train,Bus:bus,Flug:flight,Urlaub:holiday,Tag:day,Morgen:morning,Abend:evening,Montag:Monday,Sommer:summer,Winter:winter,Herbst:autumn,FrÃ¼hling:spring,Monat:month,Regen:rain,Schnee:snow,Hund:dog,Vogel:bird,Baum:tree,Berg:mountain,Fluss:river,Mond:moon",
+die:"Frau:woman,Mutter:mother,Schwester:sister,Tochter:daughter,Freundin:friend (f),Lehrerin:teacher (f),Ã„rztin:doctor (f),Familie:family,Katze:cat,Blume:flower,Tasche:bag,Lampe:lamp,Uhr:clock / watch,TÃ¼r:door,KÃ¼che:kitchen,Wohnung:apartment,StraÃŸe:street,Stadt:city,Schule:school,UniversitÃ¤t:university,Bibliothek:library,Apotheke:pharmacy,BÃ¤ckerei:bakery,Banane:banana,Orange:orange,Tomate:tomato,Kartoffel:potato,Milch:milk,Butter:butter,Suppe:soup,Pizza:pizza,Zeitung:newspaper,Brille:glasses,Jacke:jacket,Hose:trousers,MÃ¼tze:cap,Woche:week,Stunde:hour,Minute:minute,Nacht:night,Sonne:sun,Zeit:time,Arbeit:work,Reise:journey,Karte:card / map,Flasche:bottle,Tasse:cup,Gabel:fork,BrÃ¼cke:bridge,Kirche:church,Party:party,Hand:hand,Nase:nose,Kuh:cow,Maus:mouse,Biene:bee,Zahl:number,Farbe:colour,Musik:music,Adresse:address",
+das:"Kind:child,MÃ¤dchen:girl,Baby:baby,Haus:house,Zimmer:room,Bett:bed,Fenster:window,Bad:bathroom,Auto:car,Fahrrad:bicycle,Buch:book,Heft:notebook,Handy:mobile phone,Radio:radio,Telefon:telephone,Foto:photo,Bild:picture,Brot:bread,Ei:egg,Fleisch:meat,Obst:fruit,GemÃ¼se:vegetables,Wasser:water,Bier:beer,Eis:ice cream,Messer:knife,Glas:glass,Besteck:cutlery,Geld:money,Hotel:hotel,Restaurant:restaurant,CafÃ©:cafe,Kino:cinema,Theater:theatre,Museum:museum,Wetter:weather,Jahr:year,Wort:word,Land:country,Meer:sea,Pferd:horse,Schwein:pig,Schaf:sheep,Tier:animal,Hemd:shirt,Kleid:dress,Hobby:hobby,Ticket:ticket,FrÃ¼hstÃ¼ck:breakfast,Mittagessen:lunch,Salz:salt,GepÃ¤ck:luggage"
+};
+
+
+const EXTRA={
+der:"Salat:salad,Kohl:cabbage,Spinat:spinach,Brokkoli:broccoli,Blumenkohl:cauliflower,Knoblauch:garlic,Mais:corn,Pilz:mushroom,Lauch:leek,KÃ¼rbis:pumpkin,Rettich:radish,Pfirsich:peach,Cappuccino:cappuccino,Espresso:espresso,Kakao:cocoa,Keks:biscuit,Burger:burger,Schinken:ham,Joghurt:yoghurt,Honig:honey,Essig:vinegar,Pfeffer:pepper,Orangensaft:orange juice,Apfelsaft:apple juice,Nachtisch:dessert,Teller:plate,LÃ¶ffel:spoon,Topf:pot,Becher:mug / cup,Strohhalm:straw,KÃ¼hlschrank:fridge,Herd:cooker,Ofen:oven,Toast:toast,Durst:thirst,Hunger:hunger,Kellner:waiter,Kopf:head,Arm:arm,FuÃŸ:foot,Finger:finger,Mund:mouth,Bauch:belly,RÃ¼cken:back,Zahn:tooth,Pullover:sweater,Schuh:shoe,Mantel:coat,Schal:scarf,Handschuh:glove,Rock:skirt,GÃ¼rtel:belt,Anzug:suit,Balkon:balcony,Boden:floor,VerkÃ¤ufer:salesman,Polizist:policeman,Fahrer:driver,Ingenieur:engineer,Mechaniker:mechanic,BÃ¤cker:baker,Markt:market,Strand:beach,Dienstag:Tuesday,Mittwoch:Wednesday,Donnerstag:Thursday,Freitag:Friday,Samstag:Saturday,Sonntag:Sunday,Geburtstag:birthday,Satz:sentence,Buchstabe:letter,Kurs:course,Stift:pen",
+die:"Gurke:cucumber,Zwiebel:onion,Karotte:carrot,Paprika:bell pepper,Erbse:pea,Bohne:bean,Aubergine:aubergine,Zucchini:courgette,Olive:olive,Erdbeere:strawberry,Kirsche:cherry,Birne:pear,Traube:grape,Zitrone:lemon,Ananas:pineapple,Mango:mango,Melone:melon,Wassermelone:watermelon,Pflaume:plum,Himbeere:raspberry,Heidelbeere:blueberry,Kiwi:kiwi,Mandarine:mandarin,Nuss:nut,Kokosnuss:coconut,Aprikose:apricot,Feige:fig,Avocado:avocado,Limette:lime,Schokolade:chocolate,Torte:cream cake,Wurst:sausage,Sahne:cream,Marmelade:jam,Limonade:lemonade,Speisekarte:menu,Rechnung:bill,Kellnerin:waitress,SchÃ¼ssel:bowl,Pfanne:frying pan,Serviette:napkin,Kanne:jug / pot,Vorspeise:starter,Kasse:checkout,TÃ¼te:paper bag,Kaffeemaschine:coffee machine,Mikrowelle:microwave,Mahlzeit:meal,Socke:sock,Treppe:stairs,Wand:wall,Decke:blanket / ceiling,Dusche:shower,Toilette:toilet,Waschmaschine:washing machine,VerkÃ¤uferin:saleswoman,Krankenschwester:nurse,Post:post office,Bank:bank,Insel:island,Ampel:traffic light,U-Bahn:underground,Haltestelle:bus stop,PrÃ¼fung:exam,Hausaufgabe:homework,Frage:question,Antwort:answer,Sprache:language,Klasse:class,Tafel:board",
+das:"Radieschen:radish,BrÃ¶tchen:bread roll,Croissant:croissant,Sandwich:sandwich,HÃ¤hnchen:chicken,Steak:steak,MÃ¼sli:muesli,Mehl:flour,Ã–l:oil,Mineralwasser:mineral water,GetrÃ¤nk:drink,Abendessen:dinner,Gericht:dish,Dessert:dessert,Trinkgeld:tip,Auge:eye,Ohr:ear,Bein:leg,Herz:heart,Gesicht:face,Sofa:sofa,Kissen:cushion,Krankenhaus:hospital,BÃ¼ro:office,Schwimmbad:swimming pool,Dorf:village,Flugzeug:aeroplane,Schiff:ship,Taxi:taxi,Motorrad:motorbike,Wochenende:weekend,Datum:date,Geschenk:gift,Beispiel:example,Papier:paper,WÃ¶rterbuch:dictionary"
+};
+
+/* OPTIONAL: paste your own Pinterest / Google image links here, e.g.
+   IMAGES.Tisch = "https://i.pinimg.com/....jpg";
+   Words without a link use the automatic Wikipedia picture. */
+const IMAGES={
+  // Tisch:"https://i.pinimg.com/736x/xx/xx/xx/xxxx.jpg",
+};
+
+const WORDS=[];
+const seen=new Set();
+[D,EXTRA].forEach(src=>{for(const a in src) src[a].split(",").forEach(p=>{const i=p.indexOf(":");const w=p.slice(0,i);if(seen.has(w))return;seen.add(w);WORDS.push({w,e:p.slice(i+1),a})})});
+
+const SESSIONS=[{min:5,n:25},{min:10,n:50},{min:20,n:100},{min:30,n:170}];
+const $=id=>document.getElementById(id);
+const shuffle=arr=>{const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+let cur=null,pool=[],idx=0,score=0,wrong=[],locked=false;
+
+/* screens */
+function go(id){
+  const old=document.querySelector('.screen.on');
+  const show=()=>{document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on','out'));$(id).classList.add('on');document.body.classList.remove('intro')};
+  if(old&&old.id!==id){old.classList.add('out');setTimeout(show,420)}else show();
+}
+
+/* background floaters + parallax spotlight */
+(function(){
+  const f=$('floaters'),t=['der','die','das'];
+  for(let i=0;i<9;i++){const s=document.createElement('span');s.textContent=t[i%3];
+    s.style.left=(Math.random()*90)+'%';s.style.animationDuration=(28+Math.random()*30)+'s';s.style.animationDelay=(-Math.random()*40)+'s';f.appendChild(s)}
+  addEventListener('pointermove',e=>{const b=$('bg');b.style.setProperty('--mx',(e.clientX/innerWidth*100)+'%');b.style.setProperty('--my',(e.clientY/innerHeight*100)+'%')});
+})();
+
+/* intro -> time */
+$('start').onclick=()=>{buildTimes();go('s-time')};
+setTimeout(()=>document.body.classList.remove('intro'),300);
+
+function bestKey(m){return 'derdiedas_best_'+m}
+function buildTimes(){
+  const box=$('times');box.innerHTML='';
+  SESSIONS.forEach(s=>{
+    const b=document.createElement('button');b.className='tcard';
+    b.innerHTML=`<div class="n">${s.min}</div><div class="u">minutes</div><div class="q"><b>${s.n}</b> exercises</div>`;
+    b.onclick=()=>start(s);box.appendChild(b);
+  });
+  let txt=[];
+  SESSIONS.forEach(s=>{try{const v=localStorage.getItem(bestKey(s.min));if(v)txt.push(s.min+' min: '+v+'%')}catch(e){}});
+  $('best').textContent=txt.length?'Your best  |  '+txt.join('   Â·   '):'';
+}
+
+/* quiz */
+function start(s){
+  cur=s;pool=shuffle(WORDS).slice(0,s.n);idx=0;score=0;wrong=[];
+  go('s-quiz');setTimeout(render,450);
+}
+/* Image loading order: 1) your IMAGES links  2) local images/<Word>.jpg (if USE_LOCAL)  3) Wikipedia picture (never blocked) */
+const USE_LOCAL=false; // set true if you add files like images/Tisch.jpg to your repo
+const wcache={};
+function tryImg(url){return new Promise(res=>{const im=new Image();im.referrerPolicy='no-referrer';im.onload=()=>res(im);im.onerror=()=>res(null);im.src=url})}
+async function wikiURLs(q){
+  if(q.w in wcache)return wcache[q.w];
+  let out=[];
+  const en=q.e.replace(/\(.*?\)/g,'').split('/')[0].trim();
+  const tries=[['de','t',q.w],['en','t',en],['en','s',en],['de','s',q.w]];
+  for(const [lang,mode,term] of tries){
+    try{
+      const base=`https://${lang}.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=600&`;
+      const u=base+(mode==='t'?'titles=':'generator=search&gsrlimit=6&gsrsearch=')+encodeURIComponent(term);
+      const r=await fetch(u);if(!r.ok)continue;
+      const j=await r.json();
+      const pages=Object.values((j.query&&j.query.pages)||{}).filter(p=>p.thumbnail).sort((a,b)=>(a.index||0)-(b.index||0));
+      if(pages.length){out=pages.map(p=>p.thumbnail.source);break}
+    }catch(e){}
+  }
+  return wcache[q.w]=out;
+}
+async function loadPic(q,pic,ph,tok){
+  let im=null;
+  if(IMAGES[q.w])im=await tryImg(IMAGES[q.w]);
+  if(!im&&USE_LOCAL)im=await tryImg('images/'+q.w+'.jpg');
+  if(!im){for(const u of await wikiURLs(q)){im=await tryImg(u);if(im)break}}
+  if(tok!==idx||!pic.isConnected)return;
+  if(im){im.alt=q.w;pic.insertBefore(im,ph)}
+
+}
+function render(){
+  locked=false;const q=pool[idx];
+  $('cnt').textContent=(idx+1)+' / '+pool.length;$('sc').textContent='Score '+score;
+  $('pbar').style.width=(idx/pool.length*100)+'%';
+  $('de').textContent=q.w;$('en').textContent=q.e;
+  const pic=$('pic');pic.innerHTML='';
+  const ph=document.createElement('div');ph.className='ph';ph.textContent=q.w[0];pic.appendChild(ph);
+  loadPic(q,pic,ph,idx);
+  const sh=document.createElement('div');sh.className='shade';pic.appendChild(sh);
+  const card=$('card');card.classList.remove('enter');void card.offsetWidth;card.classList.add('enter');
+  /* shuffle the 3 buttons every question */
+  const o=$('opts');o.innerHTML='';
+  shuffle(['der','die','das']).forEach(a=>{
+    const b=document.createElement('button');b.className='opt';b.dataset.a=a;
+    b.innerHTML=`<span>${a}</span><small>${{der:'1',die:'2',das:'3'}[a]}</small>`;
+    b.onclick=()=>answer(a);o.appendChild(b);
+  });
+  $('fb').innerHTML='';$('next').classList.remove('show');
+  $('next').textContent=idx===pool.length-1?'See results':'Next';
+}
+function answer(a){
+  if(locked)return;locked=true;const q=pool[idx];
+  document.querySelectorAll('.opt').forEach(b=>{
+    b.disabled=true;
+    if(b.dataset.a===q.a)b.classList.add(a===q.a?'ok':'reveal');
+    else if(b.dataset.a===a)b.classList.add('no');
+  });
+  if(a===q.a){score++;$('fb').innerHTML=`<span class="good">Correct</span><span class="full">${q.a} ${q.w}</span>`}
+  else{wrong.push(q);$('fb').innerHTML=`<span class="bad">Not quite. The correct article is ${q.a}</span><span class="full">${q.a} ${q.w}</span>`}
+  $('sc').textContent='Score '+score;
+  $('next').classList.add('show');
+}
+function next(){
+  if(!locked)return;
+  idx++;
+  if(idx>=pool.length)return finish();
+  render();
+}
+$('next').onclick=next;
+$('quit').onclick=()=>{buildTimes();go('s-time')};
+addEventListener('keydown',e=>{
+  if(!$('s-quiz').classList.contains('on'))return;
+  if(e.key==='Enter'||e.key===' '){if(locked){e.preventDefault();next()}return}
+  const m={1:'der',2:'die',3:'das'}[e.key];if(m)answer(m);
+});
+
+/* result */
+function finish(){
+  const p=Math.round(score/pool.length*100);
+  try{const k=bestKey(cur.min);if(p>(+localStorage.getItem(k)||0))localStorage.setItem(k,p)}catch(e){}
+  $('endTitle').textContent=p>=90?'Hervorragend!':p>=70?'Sehr gut!':p>=50?'Gut gemacht!':'Weiter Ã¼ben!';
+  $('endMsg').textContent=p>=90?'You own these articles now.':p>=70?'Strong work. A few more rounds and it is perfect.':p>=50?'Good progress. Review the list below and go again.':'Keep going. Repetition builds the feeling for der, die, das.';
+  $('frac').textContent=score+' of '+pool.length;
+  $('pct').firstChild.textContent='0%';
+  const m=$('mist');
+  m.innerHTML=wrong.length?`<h3>Review these (${wrong.length})</h3><div class="mlist">${wrong.map(w=>`<div><b class="${w.a}">${w.a}</b> ${w.w}</div>`).join('')}</div>`:'';
+  const fg=$('fg');fg.style.transition='none';fg.style.strokeDashoffset=339.3;
+  go('s-end');
+  setTimeout(()=>{fg.style.transition='';fg.style.strokeDashoffset=339.3*(1-p/100);
+    let n=0;const t=setInterval(()=>{n+=Math.max(1,Math.round(p/40));if(n>=p){n=p;clearInterval(t)}$('pct').firstChild.textContent=n+'%'},40)},700);
+}
+$('again').onclick=()=>start(cur);
+$('change').onclick=()=>{buildTimes();go('s-time')};
+</script>
+</body>
+</html>
