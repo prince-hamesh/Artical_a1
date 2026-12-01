@@ -1,8 +1,9 @@
-﻿<!DOCTYPE html>
-<html lang="en" class="notranslate">
+ <!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8">
 <meta name="google" content="notranslate">
+<meta http-equiv="Content-Language" content="en">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Der Die Das - German A1 Article Trainer | by Hamesh</title>
 <meta name="theme-color" content="#070a14">
@@ -173,7 +174,7 @@ h2{font-family:var(--serif);font-size:clamp(28px,5.5vw,56px);text-align:center;m
 <!-- Intro -->
 <section class="screen on" id="s-intro">
   <div class="kicker">German A1 &middot; Goethe Wortliste</div>
-  <h1><span class="w">der</span> <span class="w">die</span> <span class="w">das</span></h1>
+  <h1 translate="no" lang="de"><span class="w">der</span> <span class="w">die</span> <span class="w">das</span></h1>
   <button class="cta" id="start">Begin Practice</button>
 </section>
 
@@ -192,7 +193,7 @@ h2{font-family:var(--serif);font-size:clamp(28px,5.5vw,56px);text-align:center;m
   <div class="stage">
     <div class="card" id="card">
       <div class="pic" id="pic"></div>
-      <div class="word"><div class="de" id="de"></div><div class="en" id="en"></div></div>
+      <div class="word"><div class="de notranslate" id="de" lang="de" translate="no"></div><div class="en" id="en"></div></div>
     </div>
     <div class="side" id="side">
       <div class="ask">Choose the article</div>
@@ -219,16 +220,16 @@ h2{font-family:var(--serif);font-size:clamp(28px,5.5vw,56px);text-align:center;m
    format  Noun:English meaning
    Check the articles against your Goethe A1 book / Wortliste if you want to be 100% sure. */
 const D={
-der:"Tisch:table,Stuhl:chair,Mann:man,Vater:father,Bruder:brother,Sohn:son,Freund:friend (m),Lehrer:teacher (m),Student:student (m),Arzt:doctor (m),Koch:cook (m),Kaffee:coffee,Tee:tea,Saft:juice,Kuchen:cake,KÃ¤se:cheese,Apfel:apple,Reis:rice,Fisch:fish,Salat:salad,Zucker:sugar,Wein:wine,Computer:computer,Kugelschreiber:pen,Bleistift:pencil,Rucksack:backpack,SchlÃ¼ssel:key,Schrank:cupboard,Teppich:carpet,Spiegel:mirror,Fernseher:television,Garten:garden,Bahnhof:train station,Flughafen:airport,Supermarkt:supermarket,Park:park,Platz:square / place,Zug:train,Bus:bus,Flug:flight,Urlaub:holiday,Tag:day,Morgen:morning,Abend:evening,Montag:Monday,Sommer:summer,Winter:winter,Herbst:autumn,FrÃ¼hling:spring,Monat:month,Regen:rain,Schnee:snow,Hund:dog,Vogel:bird,Baum:tree,Berg:mountain,Fluss:river,Mond:moon",
-die:"Frau:woman,Mutter:mother,Schwester:sister,Tochter:daughter,Freundin:friend (f),Lehrerin:teacher (f),Ã„rztin:doctor (f),Familie:family,Katze:cat,Blume:flower,Tasche:bag,Lampe:lamp,Uhr:clock / watch,TÃ¼r:door,KÃ¼che:kitchen,Wohnung:apartment,StraÃŸe:street,Stadt:city,Schule:school,UniversitÃ¤t:university,Bibliothek:library,Apotheke:pharmacy,BÃ¤ckerei:bakery,Banane:banana,Orange:orange,Tomate:tomato,Kartoffel:potato,Milch:milk,Butter:butter,Suppe:soup,Pizza:pizza,Zeitung:newspaper,Brille:glasses,Jacke:jacket,Hose:trousers,MÃ¼tze:cap,Woche:week,Stunde:hour,Minute:minute,Nacht:night,Sonne:sun,Zeit:time,Arbeit:work,Reise:journey,Karte:card / map,Flasche:bottle,Tasse:cup,Gabel:fork,BrÃ¼cke:bridge,Kirche:church,Party:party,Hand:hand,Nase:nose,Kuh:cow,Maus:mouse,Biene:bee,Zahl:number,Farbe:colour,Musik:music,Adresse:address",
-das:"Kind:child,MÃ¤dchen:girl,Baby:baby,Haus:house,Zimmer:room,Bett:bed,Fenster:window,Bad:bathroom,Auto:car,Fahrrad:bicycle,Buch:book,Heft:notebook,Handy:mobile phone,Radio:radio,Telefon:telephone,Foto:photo,Bild:picture,Brot:bread,Ei:egg,Fleisch:meat,Obst:fruit,GemÃ¼se:vegetables,Wasser:water,Bier:beer,Eis:ice cream,Messer:knife,Glas:glass,Besteck:cutlery,Geld:money,Hotel:hotel,Restaurant:restaurant,CafÃ©:cafe,Kino:cinema,Theater:theatre,Museum:museum,Wetter:weather,Jahr:year,Wort:word,Land:country,Meer:sea,Pferd:horse,Schwein:pig,Schaf:sheep,Tier:animal,Hemd:shirt,Kleid:dress,Hobby:hobby,Ticket:ticket,FrÃ¼hstÃ¼ck:breakfast,Mittagessen:lunch,Salz:salt,GepÃ¤ck:luggage"
+der:"Tisch:table,Stuhl:chair,Mann:man,Vater:father,Bruder:brother,Sohn:son,Freund:friend (m),Lehrer:teacher (m),Student:student (m),Arzt:doctor (m),Koch:cook (m),Kaffee:coffee,Tee:tea,Saft:juice,Kuchen:cake,Käse:cheese,Apfel:apple,Reis:rice,Fisch:fish,Salat:salad,Zucker:sugar,Wein:wine,Computer:computer,Kugelschreiber:pen,Bleistift:pencil,Rucksack:backpack,Schlüssel:key,Schrank:cupboard,Teppich:carpet,Spiegel:mirror,Fernseher:television,Garten:garden,Bahnhof:train station,Flughafen:airport,Supermarkt:supermarket,Park:park,Platz:square / place,Zug:train,Bus:bus,Flug:flight,Urlaub:holiday,Tag:day,Morgen:morning,Abend:evening,Montag:Monday,Sommer:summer,Winter:winter,Herbst:autumn,Frühling:spring,Monat:month,Regen:rain,Schnee:snow,Hund:dog,Vogel:bird,Baum:tree,Berg:mountain,Fluss:river,Mond:moon",
+die:"Frau:woman,Mutter:mother,Schwester:sister,Tochter:daughter,Freundin:friend (f),Lehrerin:teacher (f),Ärztin:doctor (f),Familie:family,Katze:cat,Blume:flower,Tasche:bag,Lampe:lamp,Uhr:clock / watch,Tür:door,Küche:kitchen,Wohnung:apartment,Straße:street,Stadt:city,Schule:school,Universität:university,Bibliothek:library,Apotheke:pharmacy,Bäckerei:bakery,Banane:banana,Orange:orange,Tomate:tomato,Kartoffel:potato,Milch:milk,Butter:butter,Suppe:soup,Pizza:pizza,Zeitung:newspaper,Brille:glasses,Jacke:jacket,Hose:trousers,Mütze:cap,Woche:week,Stunde:hour,Minute:minute,Nacht:night,Sonne:sun,Zeit:time,Arbeit:work,Reise:journey,Karte:card / map,Flasche:bottle,Tasse:cup,Gabel:fork,Brücke:bridge,Kirche:church,Party:party,Hand:hand,Nase:nose,Kuh:cow,Maus:mouse,Biene:bee,Zahl:number,Farbe:colour,Musik:music,Adresse:address",
+das:"Kind:child,Mädchen:girl,Baby:baby,Haus:house,Zimmer:room,Bett:bed,Fenster:window,Bad:bathroom,Auto:car,Fahrrad:bicycle,Buch:book,Heft:notebook,Handy:mobile phone,Radio:radio,Telefon:telephone,Foto:photo,Bild:picture,Brot:bread,Ei:egg,Fleisch:meat,Obst:fruit,Gemüse:vegetables,Wasser:water,Bier:beer,Eis:ice cream,Messer:knife,Glas:glass,Besteck:cutlery,Geld:money,Hotel:hotel,Restaurant:restaurant,Café:cafe,Kino:cinema,Theater:theatre,Museum:museum,Wetter:weather,Jahr:year,Wort:word,Land:country,Meer:sea,Pferd:horse,Schwein:pig,Schaf:sheep,Tier:animal,Hemd:shirt,Kleid:dress,Hobby:hobby,Ticket:ticket,Frühstück:breakfast,Mittagessen:lunch,Salz:salt,Gepäck:luggage"
 };
 
 
 const EXTRA={
-der:"Salat:salad,Kohl:cabbage,Spinat:spinach,Brokkoli:broccoli,Blumenkohl:cauliflower,Knoblauch:garlic,Mais:corn,Pilz:mushroom,Lauch:leek,KÃ¼rbis:pumpkin,Rettich:radish,Pfirsich:peach,Cappuccino:cappuccino,Espresso:espresso,Kakao:cocoa,Keks:biscuit,Burger:burger,Schinken:ham,Joghurt:yoghurt,Honig:honey,Essig:vinegar,Pfeffer:pepper,Orangensaft:orange juice,Apfelsaft:apple juice,Nachtisch:dessert,Teller:plate,LÃ¶ffel:spoon,Topf:pot,Becher:mug / cup,Strohhalm:straw,KÃ¼hlschrank:fridge,Herd:cooker,Ofen:oven,Toast:toast,Durst:thirst,Hunger:hunger,Kellner:waiter,Kopf:head,Arm:arm,FuÃŸ:foot,Finger:finger,Mund:mouth,Bauch:belly,RÃ¼cken:back,Zahn:tooth,Pullover:sweater,Schuh:shoe,Mantel:coat,Schal:scarf,Handschuh:glove,Rock:skirt,GÃ¼rtel:belt,Anzug:suit,Balkon:balcony,Boden:floor,VerkÃ¤ufer:salesman,Polizist:policeman,Fahrer:driver,Ingenieur:engineer,Mechaniker:mechanic,BÃ¤cker:baker,Markt:market,Strand:beach,Dienstag:Tuesday,Mittwoch:Wednesday,Donnerstag:Thursday,Freitag:Friday,Samstag:Saturday,Sonntag:Sunday,Geburtstag:birthday,Satz:sentence,Buchstabe:letter,Kurs:course,Stift:pen",
-die:"Gurke:cucumber,Zwiebel:onion,Karotte:carrot,Paprika:bell pepper,Erbse:pea,Bohne:bean,Aubergine:aubergine,Zucchini:courgette,Olive:olive,Erdbeere:strawberry,Kirsche:cherry,Birne:pear,Traube:grape,Zitrone:lemon,Ananas:pineapple,Mango:mango,Melone:melon,Wassermelone:watermelon,Pflaume:plum,Himbeere:raspberry,Heidelbeere:blueberry,Kiwi:kiwi,Mandarine:mandarin,Nuss:nut,Kokosnuss:coconut,Aprikose:apricot,Feige:fig,Avocado:avocado,Limette:lime,Schokolade:chocolate,Torte:cream cake,Wurst:sausage,Sahne:cream,Marmelade:jam,Limonade:lemonade,Speisekarte:menu,Rechnung:bill,Kellnerin:waitress,SchÃ¼ssel:bowl,Pfanne:frying pan,Serviette:napkin,Kanne:jug / pot,Vorspeise:starter,Kasse:checkout,TÃ¼te:paper bag,Kaffeemaschine:coffee machine,Mikrowelle:microwave,Mahlzeit:meal,Socke:sock,Treppe:stairs,Wand:wall,Decke:blanket / ceiling,Dusche:shower,Toilette:toilet,Waschmaschine:washing machine,VerkÃ¤uferin:saleswoman,Krankenschwester:nurse,Post:post office,Bank:bank,Insel:island,Ampel:traffic light,U-Bahn:underground,Haltestelle:bus stop,PrÃ¼fung:exam,Hausaufgabe:homework,Frage:question,Antwort:answer,Sprache:language,Klasse:class,Tafel:board",
-das:"Radieschen:radish,BrÃ¶tchen:bread roll,Croissant:croissant,Sandwich:sandwich,HÃ¤hnchen:chicken,Steak:steak,MÃ¼sli:muesli,Mehl:flour,Ã–l:oil,Mineralwasser:mineral water,GetrÃ¤nk:drink,Abendessen:dinner,Gericht:dish,Dessert:dessert,Trinkgeld:tip,Auge:eye,Ohr:ear,Bein:leg,Herz:heart,Gesicht:face,Sofa:sofa,Kissen:cushion,Krankenhaus:hospital,BÃ¼ro:office,Schwimmbad:swimming pool,Dorf:village,Flugzeug:aeroplane,Schiff:ship,Taxi:taxi,Motorrad:motorbike,Wochenende:weekend,Datum:date,Geschenk:gift,Beispiel:example,Papier:paper,WÃ¶rterbuch:dictionary"
+der:"Salat:salad,Kohl:cabbage,Spinat:spinach,Brokkoli:broccoli,Blumenkohl:cauliflower,Knoblauch:garlic,Mais:corn,Pilz:mushroom,Lauch:leek,Kürbis:pumpkin,Rettich:radish,Pfirsich:peach,Cappuccino:cappuccino,Espresso:espresso,Kakao:cocoa,Keks:biscuit,Burger:burger,Schinken:ham,Joghurt:yoghurt,Honig:honey,Essig:vinegar,Pfeffer:pepper,Orangensaft:orange juice,Apfelsaft:apple juice,Nachtisch:dessert,Teller:plate,Löffel:spoon,Topf:pot,Becher:mug / cup,Strohhalm:straw,Kühlschrank:fridge,Herd:cooker,Ofen:oven,Toast:toast,Durst:thirst,Hunger:hunger,Kellner:waiter,Kopf:head,Arm:arm,Fuß:foot,Finger:finger,Mund:mouth,Bauch:belly,Rücken:back,Zahn:tooth,Pullover:sweater,Schuh:shoe,Mantel:coat,Schal:scarf,Handschuh:glove,Rock:skirt,Gürtel:belt,Anzug:suit,Balkon:balcony,Boden:floor,Verkäufer:salesman,Polizist:policeman,Fahrer:driver,Ingenieur:engineer,Mechaniker:mechanic,Bäcker:baker,Markt:market,Strand:beach,Dienstag:Tuesday,Mittwoch:Wednesday,Donnerstag:Thursday,Freitag:Friday,Samstag:Saturday,Sonntag:Sunday,Geburtstag:birthday,Satz:sentence,Buchstabe:letter,Kurs:course,Stift:pen",
+die:"Gurke:cucumber,Zwiebel:onion,Karotte:carrot,Paprika:bell pepper,Erbse:pea,Bohne:bean,Aubergine:aubergine,Zucchini:courgette,Olive:olive,Erdbeere:strawberry,Kirsche:cherry,Birne:pear,Traube:grape,Zitrone:lemon,Ananas:pineapple,Mango:mango,Melone:melon,Wassermelone:watermelon,Pflaume:plum,Himbeere:raspberry,Heidelbeere:blueberry,Kiwi:kiwi,Mandarine:mandarin,Nuss:nut,Kokosnuss:coconut,Aprikose:apricot,Feige:fig,Avocado:avocado,Limette:lime,Schokolade:chocolate,Torte:cream cake,Wurst:sausage,Sahne:cream,Marmelade:jam,Limonade:lemonade,Speisekarte:menu,Rechnung:bill,Kellnerin:waitress,Schüssel:bowl,Pfanne:frying pan,Serviette:napkin,Kanne:jug / pot,Vorspeise:starter,Kasse:checkout,Tüte:paper bag,Kaffeemaschine:coffee machine,Mikrowelle:microwave,Mahlzeit:meal,Socke:sock,Treppe:stairs,Wand:wall,Decke:blanket / ceiling,Dusche:shower,Toilette:toilet,Waschmaschine:washing machine,Verkäuferin:saleswoman,Krankenschwester:nurse,Post:post office,Bank:bank,Insel:island,Ampel:traffic light,U-Bahn:underground,Haltestelle:bus stop,Prüfung:exam,Hausaufgabe:homework,Frage:question,Antwort:answer,Sprache:language,Klasse:class,Tafel:board",
+das:"Radieschen:radish,Brötchen:bread roll,Croissant:croissant,Sandwich:sandwich,Hähnchen:chicken,Steak:steak,Müsli:muesli,Mehl:flour,Öl:oil,Mineralwasser:mineral water,Getränk:drink,Abendessen:dinner,Gericht:dish,Dessert:dessert,Trinkgeld:tip,Auge:eye,Ohr:ear,Bein:leg,Herz:heart,Gesicht:face,Sofa:sofa,Kissen:cushion,Krankenhaus:hospital,Büro:office,Schwimmbad:swimming pool,Dorf:village,Flugzeug:aeroplane,Schiff:ship,Taxi:taxi,Motorrad:motorbike,Wochenende:weekend,Datum:date,Geschenk:gift,Beispiel:example,Papier:paper,Wörterbuch:dictionary"
 };
 
 /* OPTIONAL: paste your own Pinterest / Google image links here, e.g.
@@ -277,7 +278,7 @@ function buildTimes(){
   });
   let txt=[];
   SESSIONS.forEach(s=>{try{const v=localStorage.getItem(bestKey(s.min));if(v)txt.push(s.min+' min: '+v+'%')}catch(e){}});
-  $('best').textContent=txt.length?'Your best  |  '+txt.join('   Â·   '):'';
+  $('best').textContent=txt.length?'Your best  |  '+txt.join('   ·   '):'';
 }
 
 /* quiz */
@@ -328,7 +329,7 @@ function render(){
   /* shuffle the 3 buttons every question */
   const o=$('opts');o.innerHTML='';
   shuffle(['der','die','das']).forEach(a=>{
-    const b=document.createElement('button');b.className='opt';b.dataset.a=a;
+    const b=document.createElement('button');b.className='opt notranslate';b.lang='de';b.translate=false;b.dataset.a=a;
     b.innerHTML=`<span>${a}</span><small>${{der:'1',die:'2',das:'3'}[a]}</small>`;
     b.onclick=()=>answer(a);o.appendChild(b);
   });
@@ -365,7 +366,7 @@ addEventListener('keydown',e=>{
 function finish(){
   const p=Math.round(score/pool.length*100);
   try{const k=bestKey(cur.min);if(p>(+localStorage.getItem(k)||0))localStorage.setItem(k,p)}catch(e){}
-  $('endTitle').textContent=p>=90?'Hervorragend!':p>=70?'Sehr gut!':p>=50?'Gut gemacht!':'Weiter Ã¼ben!';
+  $('endTitle').textContent=p>=90?'Hervorragend!':p>=70?'Sehr gut!':p>=50?'Gut gemacht!':'Weiter üben!';
   $('endMsg').textContent=p>=90?'You own these articles now.':p>=70?'Strong work. A few more rounds and it is perfect.':p>=50?'Good progress. Review the list below and go again.':'Keep going. Repetition builds the feeling for der, die, das.';
   $('frac').textContent=score+' of '+pool.length;
   $('pct').firstChild.textContent='0%';
